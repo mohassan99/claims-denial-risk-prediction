@@ -28,7 +28,19 @@
         "share": 1.0
       }
     },
-    "empty_explanations": 0
+    "empty_explanations": 0,
+    "tool_coverage": {
+      "features_shown": 180,
+      "features_with_meaning": 68,
+      "coded_values_shown": 74,
+      "coded_values_with_meaning": 0
+    },
+    "explanations_with_a_decline": 27,
+    "decline_phrases": 79,
+    "explanations_that_cannot_describe_something": 14,
+    "cannot_describe_phrases": 16,
+    "explanations_noting_not_in_dictionary": 23,
+    "not_in_dictionary_phrases": 53
   },
   "per_claim": [
     {
@@ -42,7 +54,10 @@
       "grounded": 19,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01174
+      "cost_usd": 0.01174,
+      "declines": 6,
+      "cannot_describe": 1,
+      "not_in_dictionary": 4
     },
     {
       "claim_id": 115337,
@@ -55,7 +70,10 @@
       "grounded": 15,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01088
+      "cost_usd": 0.01088,
+      "declines": 4,
+      "cannot_describe": 1,
+      "not_in_dictionary": 3
     },
     {
       "claim_id": 1156006,
@@ -69,7 +87,10 @@
       "grounded": 27,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.0191
+      "cost_usd": 0.0191,
+      "declines": 2,
+      "cannot_describe": 1,
+      "not_in_dictionary": 1
     },
     {
       "claim_id": 1241668,
@@ -82,7 +103,10 @@
       "grounded": 22,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01187
+      "cost_usd": 0.01187,
+      "declines": 5,
+      "cannot_describe": 1,
+      "not_in_dictionary": 3
     },
     {
       "claim_id": 1254448,
@@ -101,7 +125,10 @@
       "grounded": 25,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.02473
+      "cost_usd": 0.02473,
+      "declines": 2,
+      "cannot_describe": 0,
+      "not_in_dictionary": 0
     },
     {
       "claim_id": 1281705,
@@ -115,7 +142,10 @@
       "grounded": 13,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01997
+      "cost_usd": 0.01997,
+      "declines": 1,
+      "cannot_describe": 0,
+      "not_in_dictionary": 1
     },
     {
       "claim_id": 1317939,
@@ -128,7 +158,10 @@
       "grounded": 15,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.0129
+      "cost_usd": 0.0129,
+      "declines": 1,
+      "cannot_describe": 1,
+      "not_in_dictionary": 0
     },
     {
       "claim_id": 1450749,
@@ -142,7 +175,10 @@
       "grounded": 17,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.02058
+      "cost_usd": 0.02058,
+      "declines": 4,
+      "cannot_describe": 1,
+      "not_in_dictionary": 3
     },
     {
       "claim_id": 1463277,
@@ -161,7 +197,10 @@
       "grounded": 11,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.02407
+      "cost_usd": 0.02407,
+      "declines": 1,
+      "cannot_describe": 0,
+      "not_in_dictionary": 0
     },
     {
       "claim_id": 148675,
@@ -179,7 +218,10 @@
       "grounded": 15,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.02214
+      "cost_usd": 0.02214,
+      "declines": 2,
+      "cannot_describe": 1,
+      "not_in_dictionary": 1
     },
     {
       "claim_id": 1501634,
@@ -198,7 +240,10 @@
       "grounded": 22,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.02468
+      "cost_usd": 0.02468,
+      "declines": 0,
+      "cannot_describe": 0,
+      "not_in_dictionary": 0
     },
     {
       "claim_id": 1587798,
@@ -211,7 +256,10 @@
       "grounded": 17,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01181
+      "cost_usd": 0.01181,
+      "declines": 2,
+      "cannot_describe": 0,
+      "not_in_dictionary": 2
     },
     {
       "claim_id": 1652852,
@@ -225,7 +273,10 @@
       "grounded": 16,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01651
+      "cost_usd": 0.01651,
+      "declines": 1,
+      "cannot_describe": 0,
+      "not_in_dictionary": 1
     },
     {
       "claim_id": 1697303,
@@ -244,7 +295,10 @@
       "grounded": 21,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.02697
+      "cost_usd": 0.02697,
+      "declines": 2,
+      "cannot_describe": 0,
+      "not_in_dictionary": 2
     },
     {
       "claim_id": 1701358,
@@ -258,7 +312,10 @@
       "grounded": 21,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01886
+      "cost_usd": 0.01886,
+      "declines": 3,
+      "cannot_describe": 1,
+      "not_in_dictionary": 2
     },
     {
       "claim_id": 1702463,
@@ -273,7 +330,10 @@
       "grounded": 21,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.02449
+      "cost_usd": 0.02449,
+      "declines": 2,
+      "cannot_describe": 0,
+      "not_in_dictionary": 1
     },
     {
       "claim_id": 1711631,
@@ -287,7 +347,10 @@
       "grounded": 18,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.0202
+      "cost_usd": 0.0202,
+      "declines": 3,
+      "cannot_describe": 2,
+      "not_in_dictionary": 1
     },
     {
       "claim_id": 1747805,
@@ -300,7 +363,10 @@
       "grounded": 18,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01144
+      "cost_usd": 0.01144,
+      "declines": 5,
+      "cannot_describe": 1,
+      "not_in_dictionary": 3
     },
     {
       "claim_id": 1749412,
@@ -313,7 +379,10 @@
       "grounded": 23,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01247
+      "cost_usd": 0.01247,
+      "declines": 5,
+      "cannot_describe": 1,
+      "not_in_dictionary": 4
     },
     {
       "claim_id": 1753129,
@@ -332,7 +401,10 @@
       "grounded": 15,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.02546
+      "cost_usd": 0.02546,
+      "declines": 1,
+      "cannot_describe": 0,
+      "not_in_dictionary": 1
     },
     {
       "claim_id": 1771734,
@@ -345,7 +417,10 @@
       "grounded": 23,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01254
+      "cost_usd": 0.01254,
+      "declines": 4,
+      "cannot_describe": 0,
+      "not_in_dictionary": 3
     },
     {
       "claim_id": 1787456,
@@ -364,7 +439,10 @@
       "grounded": 19,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.02816
+      "cost_usd": 0.02816,
+      "declines": 2,
+      "cannot_describe": 0,
+      "not_in_dictionary": 2
     },
     {
       "claim_id": 1798261,
@@ -384,7 +462,10 @@
       "grounded": 16,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.03943
+      "cost_usd": 0.03943,
+      "declines": 1,
+      "cannot_describe": 0,
+      "not_in_dictionary": 0
     },
     {
       "claim_id": 229513,
@@ -397,7 +478,10 @@
       "grounded": 17,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01135
+      "cost_usd": 0.01135,
+      "declines": 6,
+      "cannot_describe": 1,
+      "not_in_dictionary": 4
     },
     {
       "claim_id": 239985,
@@ -412,7 +496,10 @@
       "grounded": 13,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01965
+      "cost_usd": 0.01965,
+      "declines": 0,
+      "cannot_describe": 0,
+      "not_in_dictionary": 0
     },
     {
       "claim_id": 324308,
@@ -431,7 +518,10 @@
       "grounded": 16,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.02341
+      "cost_usd": 0.02341,
+      "declines": 2,
+      "cannot_describe": 1,
+      "not_in_dictionary": 1
     },
     {
       "claim_id": 326000,
@@ -444,7 +534,10 @@
       "grounded": 18,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01123
+      "cost_usd": 0.01123,
+      "declines": 4,
+      "cannot_describe": 0,
+      "not_in_dictionary": 4
     },
     {
       "claim_id": 637252,
@@ -458,7 +551,10 @@
       "grounded": 16,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01966
+      "cost_usd": 0.01966,
+      "declines": 0,
+      "cannot_describe": 0,
+      "not_in_dictionary": 0
     },
     {
       "claim_id": 68884,
@@ -471,7 +567,10 @@
       "grounded": 19,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01547
+      "cost_usd": 0.01547,
+      "declines": 4,
+      "cannot_describe": 0,
+      "not_in_dictionary": 4
     },
     {
       "claim_id": 815757,
@@ -484,7 +583,10 @@
       "grounded": 14,
       "share": 1.0,
       "ungrounded": [],
-      "cost_usd": 0.01243
+      "cost_usd": 0.01243,
+      "declines": 4,
+      "cannot_describe": 2,
+      "not_in_dictionary": 2
     }
   ],
   "cost_usd": 0.5642
