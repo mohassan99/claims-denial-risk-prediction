@@ -1,8 +1,8 @@
 # Phase 5: evaluation for decisions, report and video
 
 Phase 5 turns the model into a decision: which claim lines a scarce reviewer should look at, and what that is
-worth. This file covers step 1, the one-time test evaluation. Figures, the report, the video and the Tableau
-companion follow.
+worth. This file covers step 1, the one-time test evaluation, and step 2, the figures. The written report is
+`reports/Claims_Denial_Report.docx`.
 
 ## Terms
 
