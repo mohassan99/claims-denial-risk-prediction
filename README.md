@@ -321,9 +321,6 @@ the ceiling of an 8 GB machine. The same pipeline now also runs on Databricks as
 - **Why Databricks Free Edition, not Azure Databricks:** the Azure for Students subscription blocks it
   (trial workspaces refused for the offer type; no usable VM sizes/quota in any allowed region; quota
   increases unavailable) -- tested directly, written up in `reports/SESSION_LOG.md`.
-- **A real finding from the port:** the "time-based" train/val/test split has actually been a
-  day-of-month split all along (the date was sorted as text, `28-Sep-2015`). Reproduced as-is for
-  parity; the fix is pending a decision because it changes every Phase 2 number.
 
 *Progress, 2026-09-27: Databricks port complete, and the split is now truly time-based.*
 
