@@ -310,8 +310,7 @@ the ceiling of an 8 GB machine. The same pipeline now also runs on Databricks as
 - **Verified, not assumed.** `parity_check.py` compares every Delta table with the pandas output row by
   row: same columns, types, rows, row order, and every cell. Label + gold layers: exact match on all
   1.8M rows, and the Spark-built `label_audit` is byte-identical to the pandas one. A negative control
-  (5 planted differences) confirmed the check catches what it should. Bronze → silver from the raw
-  CSVs: DME verified cell-for-cell; the full three-file check is pending the carrier file upload.
+  (5 planted differences) confirmed the check catches what it should.
 - **MLflow + Unity Catalog.** `train_mlflow.py` fits XGBoost from the gold tables; the booster is
   byte-identical to the Phase 2 model (val PR-AUC 0.5832). The run is logged to MLflow and the model
   registered as `workspace.claims_denial.claims_denial_xgboost`, wrapped so it takes raw claim rows and
@@ -321,9 +320,6 @@ the ceiling of an 8 GB machine. The same pipeline now also runs on Databricks as
 - **Why Databricks Free Edition, not Azure Databricks:** the Azure for Students subscription blocks it
   (trial workspaces refused for the offer type; no usable VM sizes/quota in any allowed region; quota
   increases unavailable) -- tested directly, written up in `reports/SESSION_LOG.md`.
-- **A real finding from the port:** the "time-based" train/val/test split has actually been a
-  day-of-month split all along (the date was sorted as text, `28-Sep-2015`). Reproduced as-is for
-  parity; the fix is pending a decision because it changes every Phase 2 number.
 
 *Progress, 2026-09-27: Databricks port complete, and the split is now truly time-based.*
 
