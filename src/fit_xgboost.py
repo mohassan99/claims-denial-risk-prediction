@@ -1,11 +1,11 @@
 """
-Phase 2 -- fit XGBoost (task queue item 3, CLAUDE.md), on the same
+Phase 2 -- fit XGBoost on the same
 train_model.parquet / val_model.parquet as the baseline mixed logistic
 model, with the same metrics (PR-AUC primary, plus ROC-AUC/Brier, overall
 and per claim type -- this project's standing rule, never only overall).
 
 DOES XGBOOST NEED THE BASELINE'S ENCODING? CONFIRMED, NOT ASSUMED
-(CLAUDE.md task 3 explicitly asks this be checked, not skipped past):
+(checked explicitly rather than skipped past):
   - Categorical cardinality: build_chow_design_matrix.py's top-n encoding
     (HCPCS/diagnosis -> top 20 + __OTHER__/__MISSING__) and frequency
     encoding (PRVDR_NUM) exist ONLY because a linear model needs a fixed,

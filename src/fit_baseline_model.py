@@ -1,6 +1,6 @@
 """
-Phase 2 -- fit the baseline mixed logistic model (task queue item 1,
-CLAUDE.md), the model Chow Stage 2 actually selected
+Phase 2 -- fit the baseline mixed logistic model,
+the model Chow Stage 2 actually selected
 (reports/chow_stage2_results__firth.txt, 2026-09-24 corrected-label run):
 5 of 11 genuinely-shared covariates kept as claim-type interaction terms
 (provider_state, HCPCS_CD, PRNCPAL_DGNS_CD, prvdr_num_freq,

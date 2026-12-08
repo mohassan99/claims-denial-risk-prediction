@@ -1,6 +1,5 @@
 """
-Phase 2 -- SHAP explainability for the XGBoost model (task queue item 4,
-CLAUDE.md), and specifically resolving the open question fit_xgboost.py
+Phase 2 -- SHAP explainability for the XGBoost model, and specifically resolving the open question fit_xgboost.py
 flagged: whether the raw provider-identifier features (ORG_NPI_NUM,
 TAX_NUM, CARR_CLM_BLG_NPI_NUM, PRF_PHYSN_UPIN, PRVDR_NUM) that rank highly
 by gain-based importance are a real, generalizable "this provider is
