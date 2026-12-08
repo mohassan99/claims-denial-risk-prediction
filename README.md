@@ -18,13 +18,13 @@ Built to bring the same "own the metric" analytical discipline behind 10+ years 
 work (HEDIS/STARS gap closure, risk adjustment) to a full ML build: data engineering → target
 construction → modeling → deployment.
 
-**Status: Phases 1 to 4 complete.** Data + engineered label (Phase 1), a Chow-tested baseline logistic
+**Status: Phases 1 to 5 complete.** Data + engineered label (Phase 1), a Chow-tested baseline logistic
 model and an XGBoost model with SHAP explainability (Phase 2), and the XGBoost model deployed as a
 key-authenticated Azure ML managed online endpoint whose predictions are verified to match
 the local model (Phase 3). The data pipeline also runs on Databricks (PySpark, Delta Lake, MLflow,
 Unity Catalog, a Databricks Job), verified cell-for-cell against the pandas version from raw CSV to
 model tables (Phase 3b; study guide in `docs/DATABRICKS.md`). All models use a true time-based
-train/val/test split. An agentic claim explainer (an LLM that calls four tools: score, SHAP, denial-code lookup, policy search) is scored on how much of what it says traces back to tool outputs (Phase 4; `docs/PHASE4.md`). Phase 5 (test evaluation, figures and the written report, `reports/Claims_Denial_Report.docx`) is covered below.
+train/val/test split. An agentic claim explainer (an LLM that calls four tools: score, SHAP, denial-code lookup, policy search) is scored on how much of what it says traces back to tool outputs (Phase 4; `docs/PHASE4.md`). Phase 5 (one-time test evaluation, figures and the written report, `reports/Claims_Denial_Report.docx`) is covered below.
 
 ## Setup
 
@@ -149,7 +149,7 @@ presence audit (`data/full_claim_type_presence_audit.csv`) replaced an earlier, 
 column-by-column classification once cross-checks caught it missing real cases, including several
 covariates that looked shared but turned out to be empirically claim-type-specific once actual
 per-category variance was checked, not just null rates. Full reasoning in
-`data/FEATURE_ENGINEERING.md` Section 6. Fitting code and results not yet built.
+`data/FEATURE_ENGINEERING.md` Section 6.
 
 *Progress, 2026-09-24:* first valid Chow-test result. On the full train set (1.15M claims),
 Firth's penalized likelihood-ratio test rejects pooled coefficients: **LR = 4,732.5 on 158 df**.
@@ -310,7 +310,8 @@ the ceiling of an 8 GB machine. The same pipeline now also runs on Databricks as
 - **Verified, not assumed.** `parity_check.py` compares every Delta table with the pandas output row by
   row: same columns, types, rows, row order, and every cell. Label + gold layers: exact match on all
   1.8M rows, and the Spark-built `label_audit` is byte-identical to the pandas one. A negative control
-  (5 planted differences) confirmed the check catches what it should.
+  (5 planted differences) confirmed the check catches what it should. Bronze → silver from the raw
+  CSVs: DME verified cell-for-cell; the full three-file check is pending the carrier file upload.
 - **MLflow + Unity Catalog.** `train_mlflow.py` fits XGBoost from the gold tables; the booster is
   byte-identical to the Phase 2 model (val PR-AUC 0.5832). The run is logged to MLflow and the model
   registered as `workspace.claims_denial.claims_denial_xgboost`, wrapped so it takes raw claim rows and
@@ -320,6 +321,9 @@ the ceiling of an 8 GB machine. The same pipeline now also runs on Databricks as
 - **Why Databricks Free Edition, not Azure Databricks:** the Azure for Students subscription blocks it
   (trial workspaces refused for the offer type; no usable VM sizes/quota in any allowed region; quota
   increases unavailable) -- tested directly, written up in `reports/SESSION_LOG.md`.
+- **A real finding from the port:** the "time-based" train/val/test split has actually been a
+  day-of-month split all along (the date was sorted as text, `28-Sep-2015`). Reproduced as-is for
+  parity; the fix is pending a decision because it changes every Phase 2 number.
 
 *Progress, 2026-09-27: Databricks port complete, and the split is now truly time-based.*
 
@@ -390,14 +394,7 @@ the ceiling of an 8 GB machine. The same pipeline now also runs on Databricks as
   denial label and its reason codes are synthetic. Retrieval is lexical and was not evaluated.
 - **Cost:** $2.21 of API spend for the whole phase, including repeated runs, capped by a budget
   guard. The Azure endpoint stayed stopped; scoring ran locally on the same code.
-- **Sourced definitions (2026-09-29):** the explainer used to decline on most fields and codes because the data
-  dictionary is small. I added a sourced reference (field meanings from ResDAC, place of service from CMS,
-  HCPCS and ICD-10-CM titles via the National Library of Medicine's service for the CMS code sets), joined into the
-  tool output, and re-ran the same 30 held-out claims with the prompt unchanged. Grounding stayed at 100%
-  (511 of 511); the share of top features that came with a meaning went from 38% to 99% and of code values from 0% to
-  76%. A follow-up added labelled paraphrases of CMS documents for seven CPT codes (the AMA owns the official
-  descriptors) and re-verified six rate-limited lookups: code values with a meaning went to 91% (67 of 74), grounding
-  516 of 516. Sources, misses and the measurement mistake I made are in `docs/PHASE4.md`.
+- **Sourced definitions (2026-09-29):** see the addendum below.
 
 ### Phase 4 addendum: sourced definitions for the explainer (2026-09-29)
 
