@@ -234,13 +234,13 @@ the already-fitted model rather than refitting and re-verifying it reproduced th
 metrics to 1e-6 first. Two findings:
 
 1. **Gain-based importance and SHAP importance disagree for one feature.** `LINE_PRMRY_ALOWD_CHRG_AMT`
-   is XGBoost's #2 feature by gain (0.199) but doesn't crack SHAP's overall top 20 at all (only
-   reaching #10 within DME, 0.028). This isn't new leakage: it was already checked and confirmed
+   is XGBoost's #3 feature by gain (0.080) but ranks only #16 overall by mean |SHAP| (0.008;
+   #10 within DME, 0.029). This isn't new leakage: it was already checked and confirmed
    to be an exact DME-only duplicate of a feature the baseline model already used. But it is a
    real methodological finding: gain can overweight a feature that wins a few very effective
    splits without moving most individual predictions much, while SHAP reflects actual average
    per-prediction impact. `HCPCS_CD` dominates even more clearly under SHAP than under gain (mean
-   |SHAP| 0.781, next closest 0.166).
+   |SHAP| 0.870, next closest 0.150).
 
 2. **The provider-ID question has a mixed answer, not a single verdict.** For each of the 5
    flagged raw provider-identifier columns, correlated each category's mean |SHAP| with
